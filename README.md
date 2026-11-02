@@ -17,7 +17,8 @@
 # lldupdir
 ### Find duplicate files and optionally delete them.
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.txt)
+[![Build status](https://github.com/landenlabs/lldupdir/actions/workflows/build.yml/badge.svg)](https://github.com/landenlabs/lldupdir/actions/workflows/build.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](llcommon/LICENSE)
 ![Language](https://img.shields.io/badge/language-C%2B%2B17-blue.svg)
 ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows-lightgrey.svg)
 
@@ -81,7 +82,7 @@ Options (only first unique characters required, options can be repeated):
 
    -includeItem=&lt;filePattern>   ; -inc=*.java
    -excludeItem=&lt;filePattern>   ; -exc=*.bat -exc=dir1
-   Note: Capitalized I_x_nclude/E_x_xclude for full path pattern
+   Note: Capitalized Include/Exclude for full path pattern
    Note: Escape directory slash on windows
    -IncludePath=&lt;pathPattern>   ; -Inc=*\\code\\*.java
    -ExcludePath=&lt;pathPattern>   ; -Exc=*\\x64\\* -Exe=*\\build\\*
@@ -101,11 +102,13 @@ Options (default show only duplicates):
    -showMiss           ; Show missing files
    -hideDup            ; Don't show duplicate files
    -showAbs            ; Show absolute file paths
+   -showProgress       ; Show progress
    -preDup=&lt;text>      ; Prefix before duplicates, default nothing
    -preDiff=&lt;text>     ; Prefix before differences, default: "!= "
    -preMiss=&lt;text>     ; Prefix before missing, default: "--  "
    -postDivider=&lt;text> ; Divider for dup and diff, def: "__\n"
    -separator=&lt;text>   ; Separator, def: ", "
+   -ignoreCase         ; Used with include/exclude patterns
 
 Options (when scanning two directories, dup if names and hash match) :
    -simple                      ; Show files no prefix or separators
@@ -120,7 +123,7 @@ Options (when comparing one dir or 3 or more directories)
    -justName                    ; Match duplicate name only, not contents
    -ignoreExtn                  ; With -justName, also ignore extension
    -all                         ; Find all matches, ignore name
-   -delDupPat=pathPat           ; If dup   delete if pattern match
+   -delDupPat=pathPat           ; If dup   delete if pattern match, use -showabs
 
 Examples:
   Find file matches by name and hash value (fastest with only 2 dirs)
@@ -131,8 +134,10 @@ Examples:
    lldupdir -exc=.git -exc=.cs -exc=*.exe -exc=*.zip -hideDup -showMiss   dir1 dir2/subdir
 
   Find file matches by matching hash value, slower than above, 1 or three or more dirs
-   lldupdir  -showAll  dir1
-   lldupdir  -showAll  dir1   dir2/subdir   dir3
+   lldupdir  -all  dir1
+   lldupdir  -all  dir1   dir2/subdir   dir3
+   lldupdir  -all -delDupPat='*/dir3/*'  dir1   dir3
+   lldupdir -all -verbose . | grep -E '^[0-9]+;' | sed -E 's/^[0-9]+;/rm /' > deldup.csh
 
   Change how output appears
    lldupdir  -sep=" /  "  dir1 dir2/subdir dir3
@@ -154,7 +159,7 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 ```
-See [LICENSE.txt](LICENSE.txt) for the full license text.
+See [llcommon/LICENSE](llcommon/LICENSE) for the full license text.
 
 Note: the bundled `xxhash64.hpp` retains its original Stephan Brumme copyright
 notice per the acknowledgement above; it is not relicensed by this project's

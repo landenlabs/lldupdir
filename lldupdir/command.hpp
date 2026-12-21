@@ -81,6 +81,7 @@ public:
     bool dryRun = false;        // -n scan and report but do not delete or hardline. 
     bool showAbsPath = false;
     bool showProgress = false;
+    bool summary = false;       // -summary  suppress match output (dup/diff/miss), only show final summary
 
     // -- Duplicate file
     bool showSame = true;

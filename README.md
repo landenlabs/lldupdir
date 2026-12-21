@@ -103,6 +103,7 @@ Options (default show only duplicates):
    -hideDup            ; Don't show duplicate files
    -showAbs            ; Show absolute file paths
    -showProgress       ; Show progress
+   -summary            ; Only show final summary, no file matches
    -preDup=&lt;text>      ; Prefix before duplicates, default nothing
    -preDiff=&lt;text>     ; Prefix before differences, default: "!= "
    -preMiss=&lt;text>     ; Prefix before missing, default: "--  "

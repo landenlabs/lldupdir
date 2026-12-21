@@ -127,6 +127,7 @@ void showHelp(const char* arg0) {
         "   -_y_hideDup            ; Don't show duplicate files  \n"
         "   -_y_showAbs            ; Show absolute file paths  \n"
         "   -_y_showProgress       ; Show progress  \n"
+        "   -_y_summary            ; Only show final summary, no file matches  \n"
 
         "   -_y_preDup=<text>      ; Prefix before duplicates, default nothing  \n"
         "   -_y_preDiff=<text>     ; Prefix before differences, default: \"!= \"  \n"
@@ -346,6 +347,8 @@ int main(int argc, char* argv[]) {
                             commandPtr->preDup = commandPtr->preDiff = "";
                             commandPtr->separator = " ";
                             commandPtr->postDivider = "\n";
+                        } else if (parser.validOption("summary", cmdName, false)) {
+                            commandPtr->summary = true;
                         } else if (parser.validOption("showProgress", cmdName)) {
                             commandPtr->showProgress = true;
                         }
@@ -385,6 +388,10 @@ int main(int argc, char* argv[]) {
                 extraDirList.push_back(argv[argn]);
             }
         }
+
+        // -summary: discard all match output (written to stdout), keep counts, actions and summary (stderr).
+        if (commandPtr->summary)
+            std::cout.rdbuf(nullptr);
 
         unsigned level = 0;
         time_t startT;

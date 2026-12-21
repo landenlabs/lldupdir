@@ -1,8 +1,8 @@
 ﻿<table border="0">
   <tr>
     <td>
-      <!-- VERSION -->v6.12.10<br>
-      <!-- DATE -->10-Dec-2026<br>
+      <!-- VERSION -->v6.12.15<br>
+      <!-- DATE -->21-Dec-2026<br>
       Win & MacOS<br>
       <a href="https://landenlabs.com">Home</a>
     </td>
@@ -73,7 +73,7 @@ The alternate algorithm is a bundled MD5 implementation (`md5.cpp` / `md5.hpp`).
 ### Help Banner:
 <pre>
 
-lldupdir  Dennis Lang <!-- VERSION -->v6.12.10
+lldupdir  Dennis Lang <!-- VERSION -->v6.12.15
 
 Des: 'Find duplicate files by comparing length, hash value and optional name.
 Use: lldupdir [options] directories...   or  files

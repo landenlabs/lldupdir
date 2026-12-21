@@ -36,7 +36,7 @@
 #pragma warning( disable : 4291 )
 #define _CRT_SECURE_NO_WARNINGS
 
-#define VERSION "v6.12.10"
+#define VERSION "v6.12.15"
 
 // Project files
 #include "ll_stdhdr.hpp"

@@ -125,10 +125,12 @@ void Hasher::findDupsAsync(Command& command, const StringList& baseDirList, cons
 }
 
 void Hasher::waitForAsync(Command& command) {
-    while (threadCnt > 0) {
+    // Loop on pending groups, not threadCnt: if every thread already finished, threadCnt is 0
+    // but the last groups still need anyFinishedGroups() to report their results.
+    while (!threadGroups.empty()) {
         // std::cerr << "waiting for all threads to finish, cnt=" << threadCnt << std::endl;
         anyFinishedGroups(command);
-        if (threadCnt != 0)   // TODO - replace sleep with a std::condition_variable that doWork() toggles. 
+        if (!threadGroups.empty())   // TODO - replace sleep with a std::condition_variable that doWork() toggles. 
             std::this_thread::sleep_for(std::chrono::seconds(1));
     }
     // std::cerr << "Done using " << MAX_THREADS << " threads\n";

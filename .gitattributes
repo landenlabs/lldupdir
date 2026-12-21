@@ -1,0 +1,5 @@
+# Regression fixture must keep identical bytes on every platform (file lengths and hashes
+# are part of the expected results), so never convert line endings.
+test/regress/data/** -text
+test/regress/expected/** -text
+*.sh text eol=lf

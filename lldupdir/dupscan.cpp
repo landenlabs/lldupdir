@@ -119,10 +119,14 @@ void DupScan::getDirs(unsigned level, const StringList& baseDirList, const Strin
             Directory_files directory(DirUtil::join(joinBuf, baseDir, nextDir));
             lstring fullname;
 
-            if ( ! directory.begin() && level == 0) {
-                Colors::showError("Not a directory: ", baseDir.c_str());
+            // Don't call directory.begin() here - on Windows begin() reads the first entry and
+            // the more() loop below would then skip it (and the entire subtree under it).
+            if (level == 0) {
+                struct stat info;
+                if (stat(baseDir, &info) != 0 || !S_ISDIR(info.st_mode))
+                    Colors::showError("Not a directory: ", baseDir.c_str());
             }
-     
+
             while (!Signals::aborted && directory.more()) {
                 directory.fullName(fullname);
                 if (directory.is_directory() && command.validFile(directory.name(), fullname)) {
